@@ -1,46 +1,55 @@
-# Creative Code Reels ✨
+# three-stdlib
 
-Source code for the creative-coding reels on **Arpita Tech AI** (Instagram).
+[![Version](https://img.shields.io/npm/v/three-stdlib?style=flat&colorA=000000&colorB=000000)](https://npmjs.com/package/three-stdlib)
+[![Downloads](https://img.shields.io/npm/dt/three-stdlib.svg?style=flat&colorA=000000&colorB=000000)](https://npmjs.com/package/three-stdlib)
+[![Twitter](https://img.shields.io/twitter/follow/pmndrs?label=%40pmndrs&style=flat&colorA=000000&colorB=000000&logo=twitter&logoColor=000000)](https://twitter.com/pmndrs)
+[![Discord](https://img.shields.io/discord/740090768164651008?style=flat&colorA=000000&colorB=000000&label=discord&logo=discord&logoColor=000000)](https://discord.gg/ZZjjNvJ)
+[![release](https://github.com/pmndrs/three-stdlib/actions/workflows/main.yml/badge.svg?style=flat&colorA=000000&colorB=000000)](https://github.com/pmndrs/three-stdlib/actions/workflows/main.yml)
 
-Many of you asked for the code after copying it from the PDF didn't work (PDFs add line numbers and break the indentation). Here it is, clean and ready to run.
+Stand-alone version of [threejs/examples/jsm](https://github.com/mrdoob/three.js/tree/dev/examples/jsm) written in Typescript & built for ESM & CJS.
 
-## 🌹 The language of love — [love-words-flower](./love-words-flower)
+## Basic usage
 
-A peony-rose made entirely of sentences that mean "I love you" in 117 languages, each in its own script. About 23,000 sentences gather out of the dark, form a bud, rise on a growing stem and bloom above a glossy black mirror. React Three Fiber + custom GLSL shaders, no images or 3D models.
+```bash
+npm install three-stdlib
+```
 
-### Run it
-1. Install [Node.js](https://nodejs.org) 18 or newer.
-2. Download this repo (**Code → Download ZIP**) and unzip it, or `git clone` it.
-3. Open the `love-words-flower` folder in VS Code, open the terminal (Ctrl + `), and run:
-   ```bash
-   npm install
-   npm run dev
-   ```
-4. Open the link it prints (usually http://localhost:5173). Drag to rotate the flower, scroll to zoom.
+```ts
+// Export collection
+import * as STDLIB from 'three-stdlib'
+// Flatbundle
+import { OrbitControls, ... } from 'three-stdlib'
+```
 
-No setup at all? Double-click `love-words-flower/love-flower-standalone.html`.
+## Problem
 
-### Tips
-- Copy code from GitHub, not from the PDF. Use the **Raw** button or **Code → Download ZIP**.
-- Don't copy `node_modules`; `npm install` recreates it.
+`three/examples` are usually regarded as something that you copy/paste into your project and adapt to your needs. That's not how people use it, and this has caused numerous issues in the past.
 
-## 🪈 Krishna · beat-synced reel — [krishna-beats](./krishna-beats)
+## Solution
 
-AI images + a Kling clip, with every effect, transition and particle made in Python and timed to the beats. Includes the full guide PDF with all prompts.
+- A build system for ESM and CJS, compatible with browser, workers, and Node
+- Class based, optimized for tree-shaking, no globals, exports instead of collections
+- Typesafety with simple annotation-like types
+- SemVer and NPM managed dependencies
 
-## ❤ Love Heart · TouchDesigner style — [love-heart-td](./love-heart-td)
+But most importantly, allowing more people that use and rely on these primitives to hold a little stake, and to share the weight of maintaining it.
 
-4,000 wireframe birds dissolve into 460,000 particles that build a 3D heart of "I love you" in 117 languages, then crumble into dust. One HTML file (three.js + GLSL). Run `npx serve .` in the folder, or export the exact MP4 with `python render.py`.
+## How to Contribute
 
-## 🌹 Rose Bouquet — [particle-rose-bouquet](./particle-rose-bouquet)
+1.  Fork and clone the repo
+2.  Run `yarn install` to install dependencies
+3.  Create a branch for your PR with `git checkout -b pr-type/issue-number-your-branch-name beta
+4.  Let's get cooking! 👨🏻‍🍳🥓
 
-36 red roses bloom from tiny buds in 30 seconds, made of about 460,000 particles. React Three Fiber + GLSL. Run `npm install` then `npm run dev` in the folder, or just double-click `rose-bouquet-standalone.html`.
+### Commit Guidelines
 
-## 🌸 Code Sakura — [code-sakura](./code-sakura)
+Be sure your commit messages follow this specification: https://conventionalcommits.org/en/v1.0.0-beta.4
 
-A 3D cherry-blossom tree that grows out of code: green glowing skeleton → wood → pink blossoms → falling petals. Just double-click `code-sakura/code-sakura.html`, no install needed. Drag to rotate, scroll to zoom.
+## Publishing
 
-More projects coming soon. Follow **Arpita Tech AI** on Instagram.
+We use `semantic-release-action` to deploy the package. Because of this only certain commits will trigger the action of creating a release:
 
-## Credits
-Made by **Arpita Tech AI**. If you use or remix this code, a shout-out is appreciated. Fonts keep their own licenses (SIL Open Font License).
+- `chore` will not release a new version
+- `fix:` will create a `0.0.x` version
+- `feat:` will create a `0.x.0` version
+- `BREAKING CHANGE:` will create a `x.0.0` version
